@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:outputStylesheet library="css" name="estilo.css"/>
+
+<h:head>
+    <title>Cadastro de Categorias</title>
+</h:head>
+
+<h:body>
+    <div class="menu-navegacao">
+
+        <p:button value="Início"
+                  outcome="/inicio.xhtml"
+                  icon="pi pi-home"/>
+
+        <p:button value="Marcas"
+                  outcome="/marcas.xhtml"
+                  icon="pi pi-tag"/>
+
+        <p:button value="Categorias"
+                  outcome="/categorias.xhtml"
+                  icon="pi pi-sitemap"/>
+
+        <p:button value="Produtos"
+                  outcome="/produtos.xhtml"
+                  icon="pi pi-box"/>
+
+    </div>
+
+    <h:form id="formCategoria">
+
+        <p:growl id="mensagens" showDetail="true"/>
+
+        <p:panel header="Cadastro de Categorias">
+
+            <h:panelGrid columns="2" cellpadding="8">
+
+                <p:outputLabel for="nome" value="Nome:"/>
+
+                <p:inputText id="nome"
+                             value="#{categoriaController.categoria.nome}"
+                             required="true"
+                             requiredMessage="Informe o nome da categoria."/>
+
+                <p:outputLabel for="categoriaPai"
+                               value="Categoria pai:"/>
+
+                <p:selectOneMenu id="categoriaPai"
+                                 value="#{categoriaController.categoriaPaiId}"
+                                 filter="true"
+                                 filterMatchMode="contains">
+
+                    <f:selectItem itemLabel="Nenhuma (categoria principal)"
+                                  itemValue="#{null}"
+                                  noSelectionOption="true"/>
+
+                    <f:selectItems value="#{categoriaController.categorias}"
+                                   var="c"
+                                   itemLabel="#{categoriaController.caminhoHierarquico(c)}"
+                                   itemValue="#{c.id}"/>
+
+                </p:selectOneMenu>
+
+            </h:panelGrid>
+
+            <p:commandButton value="Salvar"
+                             icon="pi pi-save"
+                             action="#{categoriaController.salvar}"
+                             process="@form"
+                             update="@form"/>
+
+            <p:commandButton value="Novo"
+                             icon="pi pi-plus"
+                             action="#{categoriaController.novaCategoria}"
+                             process="@this"
+                             update="@form"
+                             resetValues="true"
+                             style="margin-left: 10px"/>
+
+        </p:panel>
+
+        <p:panel header="Categorias cadastradas"
+                 style="margin-top: 20px">
+
+            <p:dataTable id="tabelaCategorias"
+                         var="c"
+                         value="#{categoriaController.categorias}"
+                         paginator="true"
+                         rows="10"
+                         rowsPerPageTemplate="5,10,20"
+                         emptyMessage="Nenhuma categoria cadastrada.">
+
+                <p:column headerText="ID"
+                          sortBy="#{c.id}">
+                    <h:outputText value="#{c.id}"/>
+                </p:column>
+
+                <p:column headerText="Nome"
+                          sortBy="#{c.nome}"
+                          filterBy="#{c.nome}"
+                          filterMatchMode="contains">
+                    <h:outputText value="#{c.nome}"/>
+                </p:column>
+
+                <p:column headerText="Categoria pai">
+                    <h:outputText
+                            value="#{empty c.categoriaPai ? 'Nenhuma' : c.categoriaPai.nome}"/>
+                </p:column>
+
+                <p:column headerText="Hierarquia"
+                          filterBy="#{categoriaController.caminhoHierarquico(c)}"
+                          filterMatchMode="contains">
+
+                    <h:outputText
+                            value="#{categoriaController.caminhoHierarquico(c)}"/>
+
+                </p:column>
+
+                <p:column headerText="Ações">
+
+                    <p:commandButton icon="pi pi-pencil"
+                                     title="Editar"
+                                     action="#{categoriaController.editar(c)}"
+                                     process="@this"
+                                     update="@form"
+                                     resetValues="true"/>
+
+                    <p:commandButton icon="pi pi-trash"
+                                     title="Excluir"
+                                     action="#{categoriaController.excluir(c)}"
+                                     process="@this"
+                                     update="@form"
+                                     styleClass="ui-button-danger"
+                                     style="margin-left: 5px">
+
+                        <p:confirm header="Confirmação"
+                                   message="Deseja excluir esta categoria?"
+                                   icon="pi pi-exclamation-triangle"/>
+
+                    </p:commandButton>
+
+                </p:column>
+
+            </p:dataTable>
+
+        </p:panel>
+
+        <p:confirmDialog global="true">
+
+            <p:commandButton value="Sim"
+                             type="button"
+                             styleClass="ui-confirmdialog-yes"/>
+
+            <p:commandButton value="Não"
+                             type="button"
+                             styleClass="ui-confirmdialog-no"/>
+
+        </p:confirmDialog>
+
+
+    </h:form>
+
+</h:body>
+</html>

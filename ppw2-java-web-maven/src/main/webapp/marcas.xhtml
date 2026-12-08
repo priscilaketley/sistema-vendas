@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:outputStylesheet library="css" name="estilo.css"/>
+
+<h:head>
+    <title>Cadastro de Marcas</title>
+</h:head>
+
+<h:body>
+    <div class="menu-navegacao">
+
+        <p:button value="Início"
+                  outcome="/inicio.xhtml"
+                  icon="pi pi-home"/>
+
+        <p:button value="Marcas"
+                  outcome="/marcas.xhtml"
+                  icon="pi pi-tag"/>
+
+        <p:button value="Categorias"
+                  outcome="/categorias.xhtml"
+                  icon="pi pi-sitemap"/>
+
+        <p:button value="Produtos"
+                  outcome="/produtos.xhtml"
+                  icon="pi pi-box"/>
+
+    </div>
+
+    <h:form id="formMarca">
+
+        <p:growl id="mensagens" showDetail="true"/>
+
+        <p:panel header="Cadastro de Marcas">
+
+            <h:panelGrid columns="2" cellpadding="8">
+
+                <p:outputLabel for="nome" value="Nome:"/>
+
+                <p:inputText id="nome"
+                             value="#{marcaController.marca.nome}"
+                             required="true"
+                             requiredMessage="Informe o nome da marca."/>
+
+                <p:outputLabel for="descricao" value="Descrição:"/>
+
+                <p:inputTextarea id="descricao"
+                                 value="#{marcaController.marca.descricao}"
+                                 rows="3"/>
+
+                <p:outputLabel for="ativo" value="Ativo:"/>
+
+                <p:selectBooleanCheckbox id="ativo"
+                                         value="#{marcaController.marca.ativo}"/>
+
+            </h:panelGrid>
+
+            <p:commandButton value="Salvar"
+                             icon="pi pi-save"
+                             action="#{marcaController.salvar}"
+                             process="@form"
+                             update="@form"/>
+
+            <p:commandButton value="Novo"
+                             icon="pi pi-plus"
+                             action="#{marcaController.novaMarca}"
+                             process="@this"
+                             update="@form"
+                             resetValues="true"
+                             style="margin-left: 10px"/>
+
+        </p:panel>
+
+        <p:panel header="Marcas cadastradas"
+                 style="margin-top: 20px">
+
+            <p:dataTable id="tabelaMarcas"
+                         var="m"
+                         value="#{marcaController.marcas}"
+                         paginator="true"
+                         rows="10"
+                         rowsPerPageTemplate="5,10,20"
+                         emptyMessage="Nenhuma marca cadastrada.">
+
+                <p:column headerText="ID"
+                          sortBy="#{m.id}">
+                    <h:outputText value="#{m.id}"/>
+                </p:column>
+
+                <p:column headerText="Nome"
+                          sortBy="#{m.nome}"
+                          filterBy="#{m.nome}"
+                          filterMatchMode="contains">
+                    <h:outputText value="#{m.nome}"/>
+                </p:column>
+
+                <p:column headerText="Descrição">
+                    <h:outputText value="#{m.descricao}"/>
+                </p:column>
+
+                <p:column headerText="Status">
+                    <h:outputText
+                            value="#{m.ativo ? 'Ativo' : 'Inativo'}"/>
+                </p:column>
+
+                <p:column headerText="Ações">
+
+                    <p:commandButton icon="pi pi-pencil"
+                                     title="Editar"
+                                     action="#{marcaController.editar(m)}"
+                                     process="@this"
+                                     update="@form"
+                                     resetValues="true"/>
+
+                    <p:commandButton icon="pi pi-trash"
+                                     title="Excluir"
+                                     action="#{marcaController.excluir(m)}"
+                                     process="@this"
+                                     update="@form"
+                                     styleClass="ui-button-danger"
+                                     style="margin-left: 5px">
+
+                        <p:confirm header="Confirmação"
+                                   message="Deseja excluir esta marca?"
+                                   icon="pi pi-exclamation-triangle"/>
+
+                    </p:commandButton>
+
+                </p:column>
+
+            </p:dataTable>
+
+        </p:panel>
+
+        <p:confirmDialog global="true">
+
+            <p:commandButton value="Sim"
+                             type="button"
+                             styleClass="ui-confirmdialog-yes"/>
+
+            <p:commandButton value="Não"
+                             type="button"
+                             styleClass="ui-confirmdialog-no"/>
+
+        </p:confirmDialog>
+
+    </h:form>
+
+</h:body>
+</html>

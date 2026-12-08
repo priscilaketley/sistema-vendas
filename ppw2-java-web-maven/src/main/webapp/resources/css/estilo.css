@@ -1,0 +1,59 @@
+body {
+    margin: 0;
+    padding: 25px;
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+.ui-panel {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px #00000010;
+    margin-bottom: 25px;
+}
+
+.ui-panel .ui-panel-titlebar {
+    background: #1e293b !important;
+    color: white !important;
+    padding: 18px !important;
+}
+
+.ui-panel .ui-panel-content {
+    padding: 25px !important;
+}
+
+.ui-button {
+    border-radius: 6px !important;
+}
+
+.ui-inputfield {
+    border-radius: 6px !important;
+}
+
+.ui-datatable thead th {
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+}
+
+.ui-datatable tbody tr:hover {
+    background: #eff6ff !important;
+}
+
+.menu-navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #1e293b;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.ui-datatable {
+    overflow-x: auto;
+}
+
+img {
+    border-radius: 8px;
+    object-fit: contain;
+}

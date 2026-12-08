@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Sistema de Vendas</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .cabecalho {
+            background: #1e293b;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .conteudo {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .modulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .modulo {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .modulo i {
+            font-size: 40px;
+            color: #2563eb;
+        }
+
+        .modulo p {
+            color: #64748b;
+            min-height: 45px;
+        }
+
+        .rodape {
+            text-align: center;
+            color: #64748b;
+            margin-top: 50px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="cabecalho">
+        <h2>Sistema de Vendas</h2>
+        <span>Gerenciamento de Catálogo</span>
+    </div>
+
+    <div class="conteudo">
+
+        <h1>Bem-vindo!</h1>
+        <p>Selecione um módulo para continuar.</p>
+
+        <div class="modulos">
+
+            <div class="modulo">
+                <i class="pi pi-tag"/>
+                <h2>Marcas</h2>
+                <p>Cadastre e gerencie as marcas dos produtos.</p>
+                <p:button value="Acessar marcas"
+                          outcome="/marcas.xhtml"
+                          icon="pi pi-arrow-right"/>
+            </div>
+
+            <div class="modulo">
+                <i class="pi pi-sitemap"/>
+                <h2>Categorias</h2>
+                <p>Organize categorias e subcategorias.</p>
+                <p:button value="Acessar categorias"
+                          outcome="/categorias.xhtml"
+                          icon="pi pi-arrow-right"/>
+            </div>
+
+            <div class="modulo">
+                <i class="pi pi-box"/>
+                <h2>Produtos</h2>
+                <p>Gerencie produtos, preços, estoque e imagens.</p>
+                <p:button value="Acessar produtos"
+                          outcome="/produtos.xhtml"
+                          icon="pi pi-arrow-right"/>
+            </div>
+
+        </div>
+
+        <div class="rodape">
+            Sistema de Vendas | Programação Web II
+        </div>
+
+    </div>
+
+</h:body>
+</html>

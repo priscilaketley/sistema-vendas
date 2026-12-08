@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:outputStylesheet library="css" name="estilo.css"/>
+
+<h:head>
+    <title>Cadastro de Produtos</title>
+</h:head>
+
+<h:body>
+    <div class="menu-navegacao">
+
+        <p:button value="Início"
+                  outcome="/inicio.xhtml"
+                  icon="pi pi-home"/>
+
+        <p:button value="Marcas"
+                  outcome="/marcas.xhtml"
+                  icon="pi pi-tag"/>
+
+        <p:button value="Categorias"
+                  outcome="/categorias.xhtml"
+                  icon="pi pi-sitemap"/>
+
+        <p:button value="Produtos"
+                  outcome="/produtos.xhtml"
+                  icon="pi pi-box"/>
+
+    </div>
+
+    <h:form id="formProduto" enctype="multipart/form-data">
+
+        <p:growl id="mensagens" showDetail="true"/>
+
+        <p:panel header="Cadastro de Produtos">
+
+            <h:panelGrid columns="2" cellpadding="8">
+
+                <p:outputLabel for="nome" value="Nome:"/>
+
+                <p:inputText id="nome"
+                             value="#{produtoController.produto.nome}"
+                             required="true"
+                             requiredMessage="Informe o nome do produto."/>
+
+                <p:outputLabel for="descricao" value="Descrição:"/>
+
+                <p:inputTextarea id="descricao"
+                                 value="#{produtoController.produto.descricao}"
+                                 rows="3"/>
+
+                <p:outputLabel for="preco" value="Preço:"/>
+
+                <p:inputNumber id="preco"
+                               value="#{produtoController.produto.preco}"
+                               symbol="R$ "
+                               decimalSeparator=","
+                               thousandSeparator="."
+                               decimalPlaces="2"
+                               required="true"
+                               requiredMessage="Informe o preço."/>
+
+                <p:outputLabel for="estoque" value="Estoque:"/>
+
+                <p:inputNumber id="estoque"
+                               value="#{produtoController.produto.quantidadeEstoque}"
+                               decimalPlaces="0"
+                               required="true"
+                               requiredMessage="Informe o estoque."/>
+
+                <p:outputLabel for="marca" value="Marca:"/>
+
+                <p:selectOneMenu id="marca"
+                                 value="#{produtoController.marcaId}"
+                                 required="true"
+                                 requiredMessage="Selecione uma marca."
+                                 filter="true"
+                                 filterMatchMode="contains">
+
+                    <f:selectItem itemLabel="Selecione"
+                                  itemValue="#{null}"
+                                  noSelectionOption="true"/>
+
+                    <f:selectItems value="#{produtoController.marcas}"
+                                   var="m"
+                                   itemLabel="#{m.nome}"
+                                   itemValue="#{m.id}"/>
+
+                </p:selectOneMenu>
+
+                <p:outputLabel for="categoria" value="Categoria:"/>
+
+                <p:selectOneMenu id="categoria"
+                                 value="#{produtoController.categoriaId}"
+                                 required="true"
+                                 requiredMessage="Selecione uma categoria."
+                                 filter="true"
+                                 filterMatchMode="contains">
+
+                    <f:selectItem itemLabel="Selecione"
+                                  itemValue="#{null}"
+                                  noSelectionOption="true"/>
+
+                    <f:selectItems value="#{produtoController.categorias}"
+                                   var="c"
+                                   itemLabel="#{categoriaController.caminhoHierarquico(c)}"
+                                   itemValue="#{c.id}"/>
+
+                </p:selectOneMenu>
+
+                <p:outputLabel value="Imagem:"/>
+
+                <p:fileUpload id="imagem"
+                              listener="#{produtoController.uploadImagem}"
+                              mode="advanced"
+                              auto="true"
+                              multiple="false"
+                              label="Selecionar imagem"
+                              accept=".jpg,.jpeg,.png,.webp"
+                              process="@this"
+                              update=":formProduto:previaImagem :formProduto:mensagens">
+
+                    <p:validateFile sizeLimit="5242880"
+                                    allowTypes="/(\.|\/)(jpe?g|png|webp)$/i"/>
+
+                </p:fileUpload>
+
+                <p:outputLabel value="Prévia:"/>
+
+                <h:panelGroup id="previaImagem" layout="block">
+
+                    <h:graphicImage
+                            value="/imagens/#{produtoController.produto.caminhoImagem}"
+                            rendered="#{not empty produtoController.produto.caminhoImagem}"
+                            width="150"
+                            style="border-radius: 8px;"/>
+
+                    <h:outputText value="Nenhuma imagem selecionada"
+                                  rendered="#{empty produtoController.produto.caminhoImagem}"/>
+
+                </h:panelGroup>
+
+            </h:panelGrid>
+
+            <p:commandButton value="Salvar"
+                             icon="pi pi-save"
+                             action="#{produtoController.salvar}"
+                             process="@form"
+                             update="@form"/>
+
+            <p:commandButton value="Novo"
+                             icon="pi pi-plus"
+                             action="#{produtoController.novoProduto}"
+                             process="@this"
+                             update="@form"
+                             resetValues="true"
+                             style="margin-left: 10px"/>
+
+        </p:panel>
+
+        <p:panel header="Produtos cadastrados"
+                 style="margin-top: 20px">
+
+            <p:dataTable id="tabelaProdutos"
+                         var="p"
+                         value="#{produtoController.produtos}"
+                         paginator="true"
+                         rows="10"
+                         rowsPerPageTemplate="5,10,20"
+                         emptyMessage="Nenhum produto cadastrado.">
+
+                <p:column headerText="Imagem">
+
+                    <h:graphicImage
+                            value="/imagens/#{p.caminhoImagem}"
+                            rendered="#{not empty p.caminhoImagem}"
+                            width="70"
+                            style="border-radius: 5px;"/>
+
+                    <h:outputText value="Sem imagem"
+                                  rendered="#{empty p.caminhoImagem}"/>
+
+                </p:column>
+
+                <p:column headerText="ID"
+                          sortBy="#{p.id}">
+
+                    <h:outputText value="#{p.id}"/>
+
+                </p:column>
+
+                <p:column headerText="Nome"
+                          sortBy="#{p.nome}"
+                          filterBy="#{p.nome}"
+                          filterMatchMode="contains">
+
+                    <h:outputText value="#{p.nome}"/>
+
+                </p:column>
+
+                <p:column headerText="Descrição">
+
+                    <h:outputText value="#{p.descricao}"/>
+
+                </p:column>
+
+                <p:column headerText="Preço"
+                          sortBy="#{p.preco}">
+
+                    <h:outputText value="#{p.preco}">
+
+                        <f:convertNumber type="currency"
+                                         currencySymbol="R$"
+                                         locale="pt_BR"/>
+
+                    </h:outputText>
+
+                </p:column>
+
+                <p:column headerText="Estoque"
+                          sortBy="#{p.quantidadeEstoque}">
+
+                    <h:outputText value="#{p.quantidadeEstoque}"/>
+
+                </p:column>
+
+                <p:column headerText="Marca"
+                          filterBy="#{p.marca.nome}"
+                          filterMatchMode="contains">
+
+                    <h:outputText value="#{p.marca.nome}"/>
+
+                </p:column>
+
+                <p:column headerText="Categoria"
+                          filterBy="#{p.categoria.nome}"
+                          filterMatchMode="contains">
+
+                    <h:outputText value="#{p.categoria.nome}"/>
+
+                </p:column>
+
+                <p:column headerText="Ações">
+
+                    <p:commandButton icon="pi pi-pencil"
+                                     title="Editar"
+                                     action="#{produtoController.editar(p)}"
+                                     process="@this"
+                                     update="@form"
+                                     resetValues="true"/>
+
+                    <p:commandButton icon="pi pi-trash"
+                                     title="Excluir"
+                                     action="#{produtoController.excluir(p)}"
+                                     process="@this"
+                                     update="@form"
+                                     styleClass="ui-button-danger"
+                                     style="margin-left: 5px">
+
+                        <p:confirm header="Confirmação"
+                                   message="Deseja excluir este produto?"
+                                   icon="pi pi-exclamation-triangle"/>
+
+                    </p:commandButton>
+
+                </p:column>
+
+            </p:dataTable>
+
+        </p:panel>
+
+        <p:confirmDialog global="true">
+
+            <p:commandButton value="Sim"
+                             type="button"
+                             styleClass="ui-confirmdialog-yes"/>
+
+            <p:commandButton value="Não"
+                             type="button"
+                             styleClass="ui-confirmdialog-no"/>
+
+        </p:confirmDialog>
+
+    </h:form>
+
+</h:body>
+</html>
