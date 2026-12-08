@@ -3,9 +3,7 @@
 
 ## Identificação
 
-- **Responsável pela nova versão:** Priscila Ketley da Fonseca Santos
-- **Autoria do projeto original:** Jackeline Daiane Neres de Jesus
-- **Projeto de origem:** https://github.com/jackelineneres/sistema-vendas
+- **Responsável:** Priscila Ketley da Fonseca Santos
 - **Disciplina:** Programação Web II
 - **Professor:** Danilo Souza Almeida
 - **Instituição:** IFTM
